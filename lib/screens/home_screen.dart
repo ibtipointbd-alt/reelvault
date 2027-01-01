@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       final items = <ImportedFileData>[];
       for (final file in picked) {
-        final size = file.lengthSync() ?? await file.length();
+        final size = file.lengthSync() ?? (await file.length()) ?? 0;
         items.add(
           ImportedFileData(
             name: file.name,
@@ -722,8 +722,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text(
-                  '${store.countByKind(kind)} files • ${formatBytes(store.bytesByKind(kind))}
-${kind.subtitle}',
+                  '${store.countByKind(kind)} files • ${formatBytes(store.bytesByKind(kind))}\n${kind.subtitle}',
                   style: TextStyle(
                     fontSize: 12,
                     color: cs.onSurfaceVariant,
